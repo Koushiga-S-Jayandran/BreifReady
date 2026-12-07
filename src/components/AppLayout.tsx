@@ -10,7 +10,6 @@ import { Toast } from "./Toast";
 const ROUTE_TITLES: Record<string, string> = {
   "/": "BriefReady — A Vague Request Is Not a Brief",
   "/how-it-works": "How It Works — BriefReady",
-  "/for-judges": "For Judges — BriefReady",
   "/trust": "Trust & Verification — BriefReady",
   "/about": "About — BriefReady",
   "/tool/paste": "Step 1: Paste Request — BriefReady",
@@ -159,11 +158,6 @@ export function AppLayout() {
               <li>
                 <Link to="/how-it-works" className="hover:text-[var(--on-dark)] underline-offset-4 hover:underline">
                   How it works
-                </Link>
-              </li>
-              <li>
-                <Link to="/for-judges" className="hover:text-[var(--on-dark)] underline-offset-4 hover:underline">
-                  For judges
                 </Link>
               </li>
               <li>

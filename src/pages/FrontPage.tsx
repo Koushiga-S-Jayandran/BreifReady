@@ -412,33 +412,6 @@ export function FrontPage() {
       {/* 04 TRUST AND VERIFICATION */}
       <TrustSection />
 
-      {/* 05 FOR JUDGES STRIP (py-24 = 96px) */}
-      <section
-        aria-labelledby="section-judges-title"
-        className="grid grid-cols-1 items-center gap-6 border-t border-[var(--page-line)] py-20 lg:grid-cols-12 lg:py-24"
-      >
-        <div className="lg:col-span-2">
-          <span
-            className="evidence block text-[0.875rem] font-semibold text-[var(--page-muted)]"
-            aria-hidden="true"
-          >
-            05
-          </span>
-          <h2 id="section-judges-title" className="sr-only">
-            For judges
-          </h2>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 lg:col-span-10">
-          <p className="text-[1.25rem] font-medium text-[var(--page-fg)]">
-            Reviewing this project? Start here.
-          </p>
-          <Link to="/for-judges" className="btn-secondary-on-page">
-            Open judge guide
-          </Link>
-        </div>
-      </section>
-
       {/* FINAL CTA (py-24 = 96px) */}
       <section
         aria-labelledby="section-final-cta"

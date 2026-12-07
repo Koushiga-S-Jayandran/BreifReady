@@ -51,13 +51,10 @@ export function Header() {
         {/* Navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="order-3 flex w-full flex-wrap items-center gap-x-4 gap-y-1 border-t border-[var(--bg-line)] pt-2 md:order-2 md:w-auto md:border-t-0 md:pt-0"
+          className="order-3 flex w-full flex-wrap items-center justify-center gap-x-8 gap-y-1 border-t border-[var(--bg-line)] pt-2 md:order-2 md:w-auto md:border-t-0 md:pt-0"
         >
           <NavLink to="/how-it-works" className={navLinkClass}>
             How it works
-          </NavLink>
-          <NavLink to="/for-judges" className={navLinkClass}>
-            For judges
           </NavLink>
           <NavLink to="/trust" className={navLinkClass}>
             Trust
