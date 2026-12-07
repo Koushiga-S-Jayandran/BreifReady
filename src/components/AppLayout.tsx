@@ -35,6 +35,7 @@ export function AppLayout() {
     dismissRestoredBanner,
     clearDraft,
     clearToast,
+    undoDeleteQuestion,
   } = useDraftStore();
 
   const location = useLocation();
@@ -224,7 +225,12 @@ export function AppLayout() {
         }}
       />
 
-      <Toast message={state.toastMessage} onDismiss={clearToast} />
+      <Toast
+        message={state.toastMessage}
+        actionLabel={state.toastActionType === "undo-delete" ? "Undo" : null}
+        onAction={state.toastActionType === "undo-delete" ? undoDeleteQuestion : undefined}
+        onDismiss={clearToast}
+      />
     </div>
   );
 }

@@ -41,6 +41,8 @@ export interface ClientQuestion {
   priority: Priority;
   resolvesItemId: string;
   included: boolean;
+  source?: "generated" | "user_added";
+  section?: "priority" | "custom";
 }
 
 export interface AnalysisResult {

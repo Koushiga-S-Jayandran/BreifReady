@@ -11,6 +11,7 @@ import {
 import type {
   AnalysisResult,
   ChecklistEntry,
+  ClientQuestion,
   FilterStatus,
   ThemeMode,
   WorkspaceTab,
@@ -32,6 +33,9 @@ export interface DraftState {
   activeTab: WorkspaceTab;
   restoredBannerVisible: boolean;
   toastMessage: string | null;
+  toastActionType: "undo-delete" | null;
+  toastToken: number;
+  lastDeletedQuestion: { question: ClientQuestion; index: number } | null;
   theme: ThemeMode;
 }
 
@@ -49,9 +53,13 @@ type DraftAction =
   | { type: "UPDATE_REVIEW_ITEM"; itemId: string; label?: string; value?: string | null }
   | { type: "TOGGLE_QUESTION_FOR_ITEM"; itemId: string; forceInclude?: boolean }
   | { type: "ADD_VAGUE_TERM_QUESTION"; term: string; why: string }
+  | { type: "ADD_QUESTION"; text: string }
   | { type: "UPDATE_QUESTION_TEXT"; questionId: string; text: string }
+  | { type: "DELETE_QUESTION"; questionId: string }
+  | { type: "UNDO_DELETE_QUESTION" }
   | { type: "TOGGLE_QUESTION_INCLUDED"; questionId: string }
   | { type: "MOVE_QUESTION"; questionId: string; direction: "up" | "down" }
+  | { type: "REORDER_QUESTION"; draggedId: string; targetId: string }
   | { type: "TOGGLE_CHECKLIST_ENTRY"; entryId: string }
   | { type: "UPDATE_CHECKLIST_ENTRY"; entryId: string; text: string }
   | { type: "DELETE_CHECKLIST_ENTRY"; entryId: string }
@@ -62,6 +70,20 @@ type DraftAction =
   | { type: "SHOW_TOAST"; message: string }
   | { type: "CLEAR_TOAST" }
   | { type: "TOGGLE_THEME" };
+
+type QuestionVisualGroup = "blocker" | "important" | "nice" | "custom";
+
+const GROUP_ORDER: QuestionVisualGroup[] = ["blocker", "important", "nice", "custom"];
+
+function getQuestionGroup(question: ClientQuestion): QuestionVisualGroup {
+  return question.section === "custom" ? "custom" : question.priority;
+}
+
+function getVisualOrderedQuestions(questions: ClientQuestion[]): ClientQuestion[] {
+  return GROUP_ORDER.flatMap((group) =>
+    questions.filter((q) => getQuestionGroup(q) === group)
+  );
+}
 
 function createInitialState(): DraftState {
   const restored = loadDraftFromStorage();
@@ -83,6 +105,9 @@ function createInitialState(): DraftState {
       activeTab: restored.activeTab,
       restoredBannerVisible: true,
       toastMessage: null,
+      toastActionType: null,
+      toastToken: 0,
+      lastDeletedQuestion: null,
       theme,
     };
   }
@@ -102,6 +127,9 @@ function createInitialState(): DraftState {
     activeTab: "brief",
     restoredBannerVisible: false,
     toastMessage: null,
+    toastActionType: null,
+    toastToken: 0,
+    lastDeletedQuestion: null,
     theme,
   };
 }
@@ -149,6 +177,8 @@ function draftReducer(state: DraftState, action: DraftAction): DraftState {
         filterStatus: "all",
         activeItemId: null,
         restoredBannerVisible: false,
+        lastDeletedQuestion: null,
+        toastActionType: null,
       };
     }
 
@@ -306,6 +336,31 @@ function draftReducer(state: DraftState, action: DraftAction): DraftState {
       };
     }
 
+    case "ADD_QUESTION": {
+      if (!state.analysis) return state;
+      const trimmed = action.text.trim();
+      if (!trimmed) return state;
+      const newQuestion: ClientQuestion = {
+        id: `q-user-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        text: trimmed,
+        priority: "important",
+        resolvesItemId: "",
+        included: true,
+        source: "user_added",
+        section: "custom",
+      };
+      return {
+        ...state,
+        analysis: {
+          ...state.analysis,
+          questions: [...state.analysis.questions, newQuestion],
+        },
+        toastMessage: "Question added",
+        toastActionType: null,
+        toastToken: state.toastToken + 1,
+      };
+    }
+
     case "UPDATE_QUESTION_TEXT": {
       if (!state.analysis) return state;
       return {
@@ -316,6 +371,44 @@ function draftReducer(state: DraftState, action: DraftAction): DraftState {
             q.id === action.questionId ? { ...q, text: action.text } : q
           ),
         },
+      };
+    }
+
+    case "DELETE_QUESTION": {
+      if (!state.analysis) return state;
+      const visualList = getVisualOrderedQuestions(state.analysis.questions);
+      const index = visualList.findIndex((q) => q.id === action.questionId);
+      if (index === -1) return state;
+      const removed = visualList[index];
+      const remaining = visualList.filter((q) => q.id !== action.questionId);
+      return {
+        ...state,
+        analysis: {
+          ...state.analysis,
+          questions: remaining,
+        },
+        lastDeletedQuestion: { question: removed, index },
+        toastMessage: "Question deleted",
+        toastActionType: "undo-delete",
+        toastToken: state.toastToken + 1,
+      };
+    }
+
+    case "UNDO_DELETE_QUESTION": {
+      if (!state.analysis || !state.lastDeletedQuestion) return state;
+      const list = [...state.analysis.questions];
+      const insertAt = Math.min(state.lastDeletedQuestion.index, list.length);
+      list.splice(insertAt, 0, state.lastDeletedQuestion.question);
+      return {
+        ...state,
+        analysis: {
+          ...state.analysis,
+          questions: list,
+        },
+        lastDeletedQuestion: null,
+        toastMessage: "Question restored",
+        toastActionType: null,
+        toastToken: state.toastToken + 1,
       };
     }
 
@@ -334,14 +427,48 @@ function draftReducer(state: DraftState, action: DraftAction): DraftState {
 
     case "MOVE_QUESTION": {
       if (!state.analysis) return state;
-      const list = [...state.analysis.questions];
+      const list = getVisualOrderedQuestions(state.analysis.questions);
       const idx = list.findIndex((q) => q.id === action.questionId);
       if (idx === -1) return state;
       const targetIdx = action.direction === "up" ? idx - 1 : idx + 1;
       if (targetIdx < 0 || targetIdx >= list.length) return state;
-      const temp = list[idx];
-      list[idx] = list[targetIdx];
-      list[targetIdx] = temp;
+
+      const moving = list[idx];
+      const neighbor = list[targetIdx];
+      const targetGroup = getQuestionGroup(neighbor);
+      const updatedMoving: ClientQuestion =
+        targetGroup === "custom"
+          ? { ...moving, section: "custom" }
+          : { ...moving, priority: targetGroup, section: "priority" };
+
+      list[idx] = neighbor;
+      list[targetIdx] = updatedMoving;
+      return {
+        ...state,
+        analysis: {
+          ...state.analysis,
+          questions: list,
+        },
+      };
+    }
+
+    case "REORDER_QUESTION": {
+      if (!state.analysis) return state;
+      if (action.draggedId === action.targetId) return state;
+      const list = getVisualOrderedQuestions(state.analysis.questions);
+      const fromIdx = list.findIndex((q) => q.id === action.draggedId);
+      const targetIdx = list.findIndex((q) => q.id === action.targetId);
+      if (fromIdx === -1 || targetIdx === -1) return state;
+
+      const targetItem = list[targetIdx];
+      const targetGroup = getQuestionGroup(targetItem);
+      const [removed] = list.splice(fromIdx, 1);
+      const updatedMoved: ClientQuestion =
+        targetGroup === "custom"
+          ? { ...removed, section: "custom" }
+          : { ...removed, priority: targetGroup, section: "priority" };
+      list.splice(targetIdx, 0, updatedMoved);
+
       return {
         ...state,
         analysis: {
@@ -423,18 +550,25 @@ function draftReducer(state: DraftState, action: DraftAction): DraftState {
         activeTab: "brief",
         restoredBannerVisible: false,
         toastMessage: "Draft cleared",
+        toastActionType: null,
+        toastToken: state.toastToken + 1,
+        lastDeletedQuestion: null,
       };
 
     case "SHOW_TOAST":
       return {
         ...state,
         toastMessage: action.message,
+        toastActionType: null,
+        toastToken: state.toastToken + 1,
       };
 
     case "CLEAR_TOAST":
       return {
         ...state,
         toastMessage: null,
+        toastActionType: null,
+        lastDeletedQuestion: null,
       };
 
     case "TOGGLE_THEME": {
@@ -463,9 +597,13 @@ interface DraftContextValue {
   updateReviewItem: (itemId: string, patch: { label?: string; value?: string | null }) => void;
   toggleQuestionForItem: (itemId: string, forceInclude?: boolean) => void;
   addVagueTermQuestion: (term: string, why: string) => void;
+  addQuestion: (text: string) => void;
   updateQuestionText: (questionId: string, text: string) => void;
+  deleteQuestion: (questionId: string) => void;
+  undoDeleteQuestion: () => void;
   toggleQuestionIncluded: (questionId: string) => void;
   moveQuestion: (questionId: string, direction: "up" | "down") => void;
+  reorderQuestion: (draggedId: string, targetId: string) => void;
   toggleChecklistEntry: (entryId: string) => void;
   updateChecklistEntry: (entryId: string, text: string) => void;
   deleteChecklistEntry: (entryId: string) => void;
@@ -504,14 +642,15 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
     });
   }, [state.requestText, state.analysis, state.checklist, state.activeTab]);
 
-  // Auto-dismiss toast after 2.8s
+  // Auto-dismiss toast (5s when undo-delete is offered, 2.8s otherwise)
   useEffect(() => {
     if (!state.toastMessage) return;
+    const duration = state.toastActionType === "undo-delete" ? 5000 : 2800;
     const timer = window.setTimeout(() => {
       dispatch({ type: "CLEAR_TOAST" });
-    }, 2800);
+    }, duration);
     return () => window.clearTimeout(timer);
-  }, [state.toastMessage]);
+  }, [state.toastMessage, state.toastActionType, state.toastToken]);
 
   const setRequestText = useCallback((text: string) => {
     dispatch({ type: "SET_REQUEST_TEXT", text });
@@ -592,8 +731,20 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
     dispatch({ type: "ADD_VAGUE_TERM_QUESTION", term, why });
   }, []);
 
+  const addQuestion = useCallback((text: string) => {
+    dispatch({ type: "ADD_QUESTION", text });
+  }, []);
+
   const updateQuestionText = useCallback((questionId: string, text: string) => {
     dispatch({ type: "UPDATE_QUESTION_TEXT", questionId, text });
+  }, []);
+
+  const deleteQuestion = useCallback((questionId: string) => {
+    dispatch({ type: "DELETE_QUESTION", questionId });
+  }, []);
+
+  const undoDeleteQuestion = useCallback(() => {
+    dispatch({ type: "UNDO_DELETE_QUESTION" });
   }, []);
 
   const toggleQuestionIncluded = useCallback((questionId: string) => {
@@ -602,6 +753,10 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
 
   const moveQuestion = useCallback((questionId: string, direction: "up" | "down") => {
     dispatch({ type: "MOVE_QUESTION", questionId, direction });
+  }, []);
+
+  const reorderQuestion = useCallback((draggedId: string, targetId: string) => {
+    dispatch({ type: "REORDER_QUESTION", draggedId, targetId });
   }, []);
 
   const toggleChecklistEntry = useCallback((entryId: string) => {
@@ -661,9 +816,13 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
     updateReviewItem,
     toggleQuestionForItem,
     addVagueTermQuestion,
+    addQuestion,
     updateQuestionText,
+    deleteQuestion,
+    undoDeleteQuestion,
     toggleQuestionIncluded,
     moveQuestion,
+    reorderQuestion,
     toggleChecklistEntry,
     updateChecklistEntry,
     deleteChecklistEntry,

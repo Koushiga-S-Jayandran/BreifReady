@@ -8,7 +8,7 @@ import { HandCircle } from "../components/visuals/HandCircle";
 import { HandUnderline } from "../components/visuals/HandUnderline";
 import { QuestionsShot } from "../components/visuals/QuestionsShot";
 import { ReviewShot } from "../components/visuals/ReviewShot";
-import { StampMark } from "../components/visuals/StampMark";
+import { TrustSection } from "../components/TrustSection";
 import {
   CheckLineIcon,
   QuestionLineIcon,
@@ -409,74 +409,8 @@ export function FrontPage() {
         </div>
       </section>
 
-      {/* 04 PROOF, NOT PROMISES (py-36 = 144px) */}
-      <section
-        aria-labelledby="section-proof-title"
-        className="grid grid-cols-1 gap-8 border-t border-[var(--page-line)] py-24 lg:grid-cols-12 lg:py-36"
-      >
-        <div className="lg:col-span-2">
-          <span
-            className="evidence block text-[0.875rem] font-semibold text-[var(--page-muted)]"
-            aria-hidden="true"
-          >
-            04
-          </span>
-          <h2 id="section-proof-title" className="mt-1 text-[var(--page-fg)]">
-            Proof, not promises
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 lg:col-span-10 lg:grid-cols-12">
-          {/* Left: Verified quote + StampMark */}
-          <div className="editorial-card flex flex-col justify-between gap-6 p-6 lg:col-span-6">
-            <div className="space-y-3">
-              <p className="card-kicker text-[var(--confirmed-pill-bg)]">
-                Verified verbatim match
-              </p>
-              <blockquote className="rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] p-4 text-[var(--ink)]">
-                &ldquo;Needs a contact form&rdquo;
-              </blockquote>
-              <p className="text-[1rem] leading-[1.6] text-[var(--ink-muted)]">
-                Found word-for-word at offset 39–51. Marked Confirmed.
-              </p>
-            </div>
-
-            <div className="pt-2">
-              <StampMark label="QUOTE VERIFIED" />
-            </div>
-          </div>
-
-          {/* Right: Rejected unverifiable quote -> strike-through + missing tinted box */}
-          <div className="editorial-card flex flex-col justify-between gap-6 p-6 lg:col-span-6">
-            <div className="space-y-3">
-              <p className="card-kicker text-[var(--missing-tint-fg)]">
-                Unverified claim rejected
-              </p>
-              <div className="rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] p-4 space-y-2">
-                <p className="evidence text-[0.9375rem] text-[var(--ink-muted)] line-through">
-                  &ldquo;Includes 8 custom pages&rdquo;
-                </p>
-                <p className="text-[0.9375rem] text-[var(--ink-muted)]">
-                  Not found verbatim in the client message.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--paper-line)] pt-4">
-              <span className="text-[1rem] font-semibold text-[var(--ink)]">
-                Pages or screens
-              </span>
-              <span className="missing-box inline-flex items-center gap-2 px-3.5 py-1 text-[0.9375rem] font-medium">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-3.5 w-3.5 shrink-0 rounded-[3px] border border-[var(--missing-pill-bg)] bg-[var(--paper)]"
-                />
-                <span>To be confirmed</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 04 TRUST AND VERIFICATION */}
+      <TrustSection />
 
       {/* 05 FOR JUDGES STRIP (py-24 = 96px) */}
       <section
