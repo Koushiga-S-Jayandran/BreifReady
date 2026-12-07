@@ -20,14 +20,14 @@ export function StickyActionBar({
   onSecondaryClick,
 }: StickyActionBarProps) {
   return (
-    <div className="sticky bottom-0 z-20 border-t border-[var(--hairline)] bg-[var(--surface)]/95 py-3 backdrop-blur">
-      <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+    <div className="sticky bottom-0 z-20 border-t border-[var(--bg-line)] bg-[var(--bg-deep)] py-3 text-[var(--on-dark)]">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
         <div>
           {secondaryLabel && onSecondaryClick ? (
             <button
               type="button"
               onClick={onSecondaryClick}
-              className="btn-secondary"
+              className="btn-secondary-on-page"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{secondaryLabel}</span>

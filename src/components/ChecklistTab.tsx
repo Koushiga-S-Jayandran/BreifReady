@@ -40,11 +40,11 @@ export function ChecklistTab({
         <div>
           <h2 className="text-[var(--ink)]">{title}</h2>
           {group === "confirmed" ? (
-            <p className="mt-1 text-[1rem] tabular-nums text-[var(--muted)]">
+            <p className="mt-1 text-[1rem] tabular-nums text-[var(--ink-muted)]">
               {doneCount} of {rows.length} confirmed deliverables done
             </p>
           ) : (
-            <p className="mt-1 text-[1rem] text-[var(--muted)]">
+            <p className="mt-1 text-[1rem] text-[var(--ink-muted)]">
               Items waiting on client confirmation
             </p>
           )}
@@ -69,14 +69,18 @@ export function ChecklistTab({
 
       <ul className="space-y-3">
         {rows.length === 0 ? (
-          <li className="rounded-[8px] border border-dashed border-[var(--hairline)] px-4 py-3 text-[1rem] text-[var(--muted)]">
+          <li className="rounded-[8px] border border-dashed border-[var(--paper-line)] px-4 py-3 text-[1rem] text-[var(--ink-muted)]">
             No items yet. Add one below.
           </li>
         ) : (
           rows.map((entry) => (
             <li
               key={entry.id}
-              className="flex items-center gap-3 rounded-[8px] border border-[var(--hairline)] bg-[var(--paper)] px-4 py-3"
+              className={`flex items-center gap-3 rounded-[8px] border px-4 py-3 ${
+                group === "pending"
+                  ? "border-[var(--missing-pill-bg)] bg-[var(--missing-tint)]"
+                  : "border-[var(--paper-line)] bg-[var(--paper-2)]"
+              }`}
             >
               <input
                 id={`chk-box-${entry.id}`}
@@ -84,7 +88,7 @@ export function ChecklistTab({
                 checked={entry.checked}
                 onChange={() => onToggleEntry(entry.id)}
                 aria-label={`Mark "${entry.text}" complete`}
-                className="h-5 w-5 shrink-0 rounded-[4px] border-[var(--hairline)] accent-[var(--accent)]"
+                className="h-5 w-5 shrink-0 rounded-[4px] border-[var(--paper-line)] accent-[var(--confirmed-pill-bg)]"
               />
               <input
                 type="text"
@@ -92,14 +96,18 @@ export function ChecklistTab({
                 onChange={(e) => onUpdateEntry(entry.id, e.target.value)}
                 aria-label="Checklist row text"
                 className={`min-w-0 flex-1 bg-transparent text-[1.125rem] leading-[1.6] focus:outline-none ${
-                  entry.checked ? "text-[var(--muted)] line-through" : "text-[var(--ink)]"
+                  entry.checked
+                    ? "text-[var(--ink-muted)] line-through"
+                    : group === "pending"
+                      ? "text-[var(--missing-tint-fg)]"
+                      : "text-[var(--ink)]"
                 }`}
               />
               <button
                 type="button"
                 onClick={() => onDeleteEntry(entry.id)}
                 aria-label={`Delete "${entry.text}"`}
-                className="inline-flex min-h-[2.75rem] min-w-[2.75rem] shrink-0 items-center justify-center rounded-[6px] text-[var(--muted)] transition-colors hover:bg-[var(--missing-bg)] hover:text-[var(--missing-fg)]"
+                className="inline-flex min-h-[2.75rem] min-w-[2.75rem] shrink-0 items-center justify-center rounded-[8px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--missing-tint)] hover:text-[var(--missing-tint-fg)]"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -123,7 +131,7 @@ export function ChecklistTab({
           onChange={(e) => setDraftInput(e.target.value)}
           placeholder={placeholder}
           aria-label={`Add custom item to ${title}`}
-          className="min-h-[3rem] min-w-[200px] flex-1 rounded-[6px] border border-[var(--hairline)] bg-[var(--paper)] px-4 py-2 text-[1.125rem] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none"
+          className="min-h-[3rem] min-w-[200px] flex-1 rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] px-4 py-2 text-[1.125rem] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--emerald)] focus:outline-none"
         />
         <button
           type="submit"
@@ -139,8 +147,8 @@ export function ChecklistTab({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--hairline)] pb-6">
-        <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--page-line)] pb-6">
+        <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--page-muted)]">
           Check off confirmed work as you go.
         </p>
 
@@ -154,7 +162,7 @@ export function ChecklistTab({
               "Checklist copied"
             )
           }
-          className="btn-inline disabled:opacity-45"
+          className="btn-inline-on-page disabled:opacity-45"
         >
           <Copy className="h-4 w-4" aria-hidden="true" />
           <span>Copy checklist</span>

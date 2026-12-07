@@ -2,70 +2,109 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #F6F3EC;
-  --surface: #FFFFFF;
-  --ink: #14120F;
-  --muted: #5C574E;
-  --hairline: #DDD7CA;
-  --accent: #0F3D2E;
-  --clay: #B8532F;
-  --confirmed-fg: #1F6B45;
-  --confirmed-bg: #E3F0E7;
-  --unclear-fg: #8A5A00;
-  --unclear-bg: #F6E9C8;
-  --missing-fg: #A3322B;
-  --missing-bg: #F5DEDA;
+  --bg: #1F2B29;            /* page background, deep green-charcoal */
+  --bg-deep: #172120;       /* header, footer, behind stacked cards */
+  --bg-line: #34433F;       /* borders and dotted grid on dark */
+  --on-dark: #F1EDE4;       /* headline and text on dark */
+  --on-dark-muted: #B7B9AE; /* secondary text on dark */
+  --paper: #F4F1EA;         /* cards and sheets */
+  --paper-2: #EAE6DB;       /* inner blocks, inputs, quote boxes */
+  --paper-line: #D9D3C4;    /* borders on paper */
+  --paper-hover: #FBF9F4;   /* primary button hover surface */
+  --ink: #1E1C18;           /* text on paper */
+  --ink-muted: #5E594E;     /* secondary text on paper */
+  --hand: #E8E2D4;          /* handwritten notes on dark */
+  --emerald: #3FBF8F;       /* focus ring, progress, active underline */
+
+  /* Flag & marker highlight tokens */
+  --confirmed-pill-bg: #1F7A55;
+  --confirmed-pill-fg: #F8FFFB;
+  --confirmed-hl: #BFE3C8;
+  --confirmed-conn: #3FBF8F;
+
+  --unclear-pill-bg: #F2B544;
+  --unclear-pill-fg: #2A1D00;
+  --unclear-hl: #F6DD8F;
+  --unclear-conn: #F2B544;
+
+  --missing-pill-bg: #E8705C;
+  --missing-pill-fg: #3A0F08;
+  --missing-tint: #F9D9D1;
+  --missing-tint-fg: #A8372A;
+  --missing-conn: #E8705C;
+
+  --neutral-hl: #B9BEC4;
+
+  /* Adaptive page canvas tokens (default: deep green-charcoal shell) */
+  --page-bg: var(--bg);
+  --page-panel: var(--bg-deep);
+  --page-fg: var(--on-dark);
+  --page-muted: var(--on-dark-muted);
+  --page-line: var(--bg-line);
+  --page-link: var(--emerald);
+  --hand-on-page: var(--hand);
 }
 
-.dark {
-  --paper: #121110;
-  --surface: #1B1A17;
-  --ink: #F1EDE4;
-  --muted: #A39D90;
-  --hairline: #2E2B26;
-  --accent: #7FC4A3;
-  --clay: #D87754;
-  --confirmed-fg: #7FC4A3;
-  --confirmed-bg: #172B22;
-  --unclear-fg: #E6B85C;
-  --unclear-bg: #2C2312;
-  --missing-fg: #E88B83;
-  --missing-bg: #2E1A18;
+html.light-theme {
+  --page-bg: var(--paper-2);
+  --page-panel: var(--paper);
+  --page-fg: var(--ink);
+  --page-muted: var(--ink-muted);
+  --page-line: var(--paper-line);
+  --page-link: var(--confirmed-pill-bg);
+  --hand-on-page: var(--ink-muted);
 }
 
 @layer base {
   html {
     font-size: 100%;
-    color-scheme: light;
-  }
-
-  html.dark {
     color-scheme: dark;
   }
 
+  html.light-theme {
+    color-scheme: light;
+  }
+
   body {
-    background: var(--paper);
-    color: var(--ink);
+    background-color: var(--page-bg);
+    background-image:
+      radial-gradient(ellipse at center, transparent 58%, var(--bg-deep) 100%),
+      radial-gradient(rgba(248, 255, 251, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+    background-repeat: no-repeat, repeat;
+    color: var(--page-fg);
     font-family: "DM Sans", system-ui, sans-serif;
     font-size: 1.125rem;
     line-height: 1.7;
   }
 
+  html.light-theme body {
+    background-image: radial-gradient(rgba(30, 28, 24, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-repeat: repeat;
+  }
+
+  ::selection {
+    background-color: var(--confirmed-hl);
+    color: var(--ink);
+  }
+
   h1, h2, h3 {
-    font-family: "Fraunces", Georgia, serif;
-    letter-spacing: -0.02em;
-    font-weight: 500;
+    font-family: "Newsreader", Georgia, serif;
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.025em;
+    font-weight: 400;
     text-wrap: balance;
   }
 
   h1 {
-    font-size: 1.875rem;
-    line-height: 1.15;
+    font-size: 2rem;
+    line-height: 1.12;
   }
 
   @media (min-width: 768px) {
     h1 {
-      font-size: 2.5rem;
+      font-size: 2.625rem;
     }
   }
 
@@ -75,13 +114,27 @@
   }
 
   .hero-h1 {
-    font-size: 2.25rem;
-    line-height: 1.1;
+    font-size: clamp(2.375rem, 3.8vw, 3.25rem);
+    line-height: 1.06;
+    font-variation-settings: "opsz" 72;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .pull-quote-72 {
+    font-family: "Newsreader", Georgia, serif;
+    font-variation-settings: "opsz" 72;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    font-size: 2.375rem;
+    line-height: 1.12;
   }
 
   @media (min-width: 768px) {
-    .hero-h1 {
-      font-size: 3.5rem;
+    .pull-quote-72 {
+      font-size: 4.5rem;
+      line-height: 1.06;
     }
   }
 
@@ -92,19 +145,149 @@
   }
 
   *:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--emerald);
     outline-offset: 2px;
   }
 }
 
-/* Cards: 1px solid hairline border, 8px radius, 24px padding, no shadow or gradient */
-.editorial-card {
-  background-color: var(--surface);
-  border: 1px solid var(--hairline);
+/* Cream paper cards & sheets: --paper, subtle 6% feTurbulence paper texture, 1px --paper-line, 8px radius */
+.editorial-card,
+.proof-frame {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  color: var(--ink);
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  box-shadow: 0 24px 40px -22px rgba(0, 0, 0, 0.6);
+}
+
+.proof-frame {
+  overflow: hidden;
+}
+
+/* Stacked pages effect: two sheets behind the card (offset 8px and 14px, rotated 0.6deg and -0.4deg) */
+.stacked-paper {
+  position: relative;
+  isolation: isolate;
+}
+
+.stacked-paper::before,
+.stacked-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper-2);
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.stacked-paper::before {
+  z-index: 1;
+  transform: translate(8px, 8px) rotate(0.6deg);
+}
+
+.stacked-paper::after {
+  z-index: 0;
+  transform: translate(14px, 14px) rotate(-0.4deg);
+}
+
+.stacked-paper > .stacked-paper-front {
+  position: relative;
+  z-index: 2;
+}
+
+/* Card header small caps label */
+.card-kicker {
+  font-variant-caps: all-small-caps;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Inner blocks, inputs, quote boxes: --paper-2, 1px --paper-line border, 8px radius */
+.quote-box,
+.paper-input {
+  background-color: var(--paper-2);
+  color: var(--ink);
+  border: 1px solid var(--paper-line);
   border-radius: 8px;
 }
 
-/* Primary button: solid var(--accent) with var(--paper) text, 6px radius, 48px min height, 24px horizontal padding, 17px weight 600 */
+/* Corner tape piece */
+.proof-tape {
+  position: absolute;
+  width: 64px;
+  height: 20px;
+  background-color: rgba(244, 241, 234, 0.72);
+  border: 1px solid rgba(30, 28, 24, 0.16);
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .frame-tilt-left {
+    transform: rotate(-1.2deg);
+  }
+  .frame-tilt-right {
+    transform: rotate(0.8deg);
+  }
+}
+
+/* Outlined 96px step numerals */
+.step-numeral-outline {
+  font-family: "Newsreader", Georgia, serif;
+  font-variation-settings: "opsz" 72;
+  font-size: 6rem;
+  line-height: 0.9;
+  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--emerald);
+  user-select: none;
+}
+
+/* Editorial margin notes in Section 01 (serif italic, NOT handwriting) */
+.margin-editorial-note {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--page-muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+/* Hero-only handwritten annotations */
+.hero-hand-note {
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: var(--hand-on-page);
+}
+
+/* Marker highlights sitting behind text (~70% line height, slight -1deg skew feel) */
+.marker-highlight {
+  display: inline;
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  color: var(--ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marker-confirmed {
+  background: linear-gradient(179deg, transparent 24%, var(--confirmed-hl) 24%, var(--confirmed-hl) 95%, transparent 95%);
+}
+
+.marker-unclear {
+  background: linear-gradient(179deg, transparent 24%, var(--unclear-hl) 24%, var(--unclear-hl) 95%, transparent 95%);
+}
+
+.marker-neutral {
+  background: linear-gradient(179deg, transparent 24%, var(--neutral-hl) 24%, var(--neutral-hl) 95%, transparent 95%);
+}
+
+/* Primary button: --paper background, --ink text, 8px radius, 1px --paper-line; hover #FBF9F4 + 2px #3FBF8F underline */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -115,16 +298,20 @@
   padding-right: 1.5rem;
   font-size: 1.0625rem;
   font-weight: 600;
-  background-color: var(--accent);
-  color: var(--paper);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
   white-space: nowrap;
-  transition: opacity 150ms ease;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
 }
 
 .btn-primary:hover:not(:disabled) {
-  opacity: 0.9;
+  background-color: var(--paper-hover);
+  text-decoration-line: underline;
+  text-decoration-color: var(--emerald);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .btn-primary:disabled {
@@ -132,7 +319,7 @@
   cursor: not-allowed;
 }
 
-/* Secondary button: 6px radius, 48px min height, 24px horizontal padding, 17px weight 600 */
+/* Secondary button on paper cards/panels: transparent with 1px --paper-line border and --ink text */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -143,16 +330,17 @@
   padding-right: 1.5rem;
   font-size: 1.0625rem;
   font-weight: 600;
-  background-color: var(--surface);
+  background-color: transparent;
   color: var(--ink);
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
   white-space: nowrap;
-  transition: background-color 150ms ease;
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--paper);
+  border-color: var(--emerald);
+  background-color: var(--paper-2);
 }
 
 .btn-secondary:disabled {
@@ -160,7 +348,43 @@
   cursor: not-allowed;
 }
 
-/* Compact secondary action for inline toggles / small controls while keeping >= 44px tap target on touch */
+/* Secondary button on dark green-charcoal page background */
+.btn-secondary-on-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  background-color: transparent;
+  color: var(--page-fg);
+  border: 1px solid var(--page-line);
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: border-color 180ms ease-out;
+}
+
+.btn-secondary-on-page:hover:not(:disabled) {
+  border-color: var(--emerald);
+}
+
+.btn-secondary-on-page:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Slightly larger hero action buttons */
+.btn-primary.btn-hero-lg,
+.btn-secondary-on-page.btn-hero-lg {
+  min-height: 3.375rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 1.125rem;
+}
+
+/* Compact secondary button on paper (>= 44px touch target) */
 .btn-inline {
   display: inline-flex;
   align-items: center;
@@ -171,36 +395,67 @@
   padding-right: 1rem;
   font-size: 1rem;
   font-weight: 600;
-  background-color: var(--surface);
+  background-color: transparent;
   color: var(--ink);
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
   white-space: nowrap;
-  transition: background-color 150ms ease;
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
 }
 
 .btn-inline:hover:not(:disabled) {
-  background-color: var(--paper);
+  border-color: var(--emerald);
+  background-color: var(--paper-2);
 }
 
-/* Underlines for annotated original text: 2px underline with 4px offset */
-.underline-wavy-unclear {
-  text-decoration-line: underline;
-  text-decoration-style: wavy;
-  text-decoration-color: var(--unclear-fg);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+/* Compact secondary button on dark green-charcoal shell */
+.btn-inline-on-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: transparent;
+  color: var(--page-fg);
+  border: 1px solid var(--page-line);
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: border-color 180ms ease-out;
 }
 
-.underline-solid-confirmed {
-  text-decoration-line: underline;
-  text-decoration-style: solid;
-  text-decoration-color: var(--confirmed-fg);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+.btn-inline-on-page:hover:not(:disabled) {
+  border-color: var(--emerald);
 }
 
-/* Single pulse animation for active highlighted quote */
+/* Missing tinted box */
+.missing-box {
+  background-color: var(--missing-tint);
+  border: 1px solid var(--missing-pill-bg);
+  color: var(--missing-tint-fg);
+  border-radius: 8px;
+}
+
+/* Connector SVG line draw animation (700ms once on load) */
+@keyframes connector-draw {
+  from {
+    stroke-dashoffset: var(--conn-len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.connector-path {
+  stroke-dasharray: var(--conn-len, 600);
+  stroke-dashoffset: 0;
+  animation: connector-draw var(--conn-duration, 700ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Single pulse animation for active highlighted quote inside review tool */
 @keyframes quote-pulse {
   0% {
     transform: scale(1);
@@ -231,7 +486,35 @@
 }
 
 .animate-page-fade {
-  animation: page-fade 200ms ease both;
+  animation: page-fade 200ms ease-out both;
+}
+
+/* One-time 12px fade-up on scroll for screenshot frames */
+.frame-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+
+.frame-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lightweight fade-in on load for the hero 3-step mini flow */
+@keyframes hero-flow-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-flow-item {
+  animation: hero-flow-fade 250ms ease-out both;
 }
 
 /* Respect prefers-reduced-motion */
@@ -245,8 +528,19 @@
     scroll-behavior: auto !important;
   }
 
-  .animate-quote-pulse,
-  .animate-page-fade {
+  .connector-path {
     animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .animate-quote-pulse,
+  .animate-page-fade,
+  .hero-flow-item {
+    animation: none !important;
+  }
+
+  .frame-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

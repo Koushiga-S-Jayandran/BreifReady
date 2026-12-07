@@ -30,7 +30,7 @@ export function ToolPastePage() {
     <div className="flex flex-1 flex-col">
       <div className="mx-auto w-full max-w-[1100px] flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-10">
         <header>
-          <h1 className="text-[var(--ink)]">Paste the client message</h1>
+          <h1 className="text-[var(--page-fg)]">Paste the client message</h1>
         </header>
 
         {state.analyzeError ? (
@@ -50,21 +50,21 @@ export function ToolPastePage() {
             onChange={(e) => setRequestText(e.target.value)}
             placeholder="Paste the client's message here…"
             aria-describedby="paste-char-counter paste-privacy-note"
-            className="min-h-[320px] w-full resize-y rounded-[8px] border border-[var(--hairline)] bg-[var(--surface)] p-6 text-[1.125rem] leading-[1.7] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+            className="min-h-[320px] w-full resize-y rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] p-6 text-[1.125rem] leading-[1.7] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--emerald)] focus:outline-none"
           />
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[1rem] leading-[1.6]">
-            <p id="paste-privacy-note" className="text-[var(--muted)]">
+            <p id="paste-privacy-note" className="text-[var(--page-muted)]">
               Nothing leaves your browser. Everything stays on this device.
             </p>
             <span
               id="paste-char-counter"
               className={`font-semibold tabular-nums ${
                 isOverLimit
-                  ? "text-[var(--missing-fg)]"
+                  ? "rounded-[8px] border border-[var(--missing-pill-bg)] bg-[var(--missing-tint)] px-2.5 py-0.5 text-[var(--missing-tint-fg)]"
                   : isNearLimit
-                    ? "text-[var(--unclear-fg)]"
-                    : "text-[var(--muted)]"
+                    ? "rounded-[8px] border border-[var(--unclear-pill-bg)] bg-[var(--unclear-hl)] px-2.5 py-0.5 text-[var(--unclear-pill-fg)]"
+                    : "text-[var(--page-muted)]"
               }`}
             >
               {charCount.toLocaleString()} / {MAX_CHARS.toLocaleString()}
@@ -72,22 +72,28 @@ export function ToolPastePage() {
           </div>
 
           {state.validationMessage ? (
-            <p role="alert" className="mt-3 text-[1rem] font-semibold text-[var(--missing-fg)]">
+            <p
+              role="alert"
+              className="mt-3 inline-block rounded-[8px] border border-[var(--missing-pill-bg)] bg-[var(--missing-tint)] px-3 py-1 text-[1rem] font-semibold text-[var(--missing-tint-fg)]"
+            >
               {state.validationMessage}
             </p>
           ) : isOverLimit ? (
-            <p role="alert" className="mt-3 text-[1rem] font-semibold text-[var(--missing-fg)]">
+            <p
+              role="alert"
+              className="mt-3 inline-block rounded-[8px] border border-[var(--missing-pill-bg)] bg-[var(--missing-tint)] px-3 py-1 text-[1rem] font-semibold text-[var(--missing-tint-fg)]"
+            >
               Please shorten the request to 4,000 characters
             </p>
           ) : isShortInput ? (
-            <p className="mt-3 text-[1rem] font-medium text-[var(--unclear-fg)]">
+            <p className="mt-3 inline-block rounded-[8px] border border-[var(--unclear-pill-bg)] bg-[var(--unclear-hl)] px-3 py-1 text-[1rem] font-medium text-[var(--unclear-pill-fg)]">
               Short note ({wordCount} {wordCount === 1 ? "word" : "words"}). Add more detail if you have it.
             </p>
           ) : null}
         </div>
 
         <section aria-label="Sample presets" className="space-y-3">
-          <p className="text-[1rem] font-medium text-[var(--muted)]">
+          <p className="text-[1rem] font-medium text-[var(--page-muted)]">
             Or load a sample request:
           </p>
           <div className="flex flex-wrap gap-3">
@@ -97,7 +103,7 @@ export function ToolPastePage() {
                 type="button"
                 disabled={state.isAnalyzing}
                 onClick={() => void handleAnalyze(preset.text)}
-                className="btn-secondary"
+                className="btn-secondary-on-page"
               >
                 {preset.name}
               </button>

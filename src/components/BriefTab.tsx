@@ -37,7 +37,7 @@ function BriefFieldRow({
         </label>
 
         {row.source === "user_edit" ? (
-          <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 text-[0.875rem] font-medium text-[var(--clay)] whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] px-3 py-1 text-[0.875rem] font-medium text-[var(--confirmed-pill-bg)] whitespace-nowrap">
             <PencilLine className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Edited by you</span>
           </span>
@@ -75,8 +75,8 @@ function BriefFieldRow({
           aria-label={`${row.label} value`}
           className={`w-full transition-colors focus:outline-none ${
             showAmberPill
-              ? "rounded-full border border-[var(--unclear-fg)]/35 bg-[var(--unclear-bg)] px-4 py-2.5 text-[1.125rem] font-medium text-[var(--unclear-fg)] placeholder:text-[var(--unclear-fg)]/70"
-              : "rounded-[6px] border border-[var(--hairline)] bg-[var(--paper)] px-4 py-2.5 text-[1.125rem] text-[var(--ink)] focus:border-[var(--accent)] focus:bg-[var(--surface)]"
+              ? "rounded-[8px] border border-[var(--missing-pill-bg)] bg-[var(--missing-tint)] px-4 py-2.5 text-[1.125rem] font-medium text-[var(--missing-tint-fg)] placeholder:text-[var(--missing-tint-fg)]"
+              : "rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] px-4 py-2.5 text-[1.125rem] text-[var(--ink)] focus:border-[var(--emerald)]"
           }`}
         />
       </div>
@@ -88,7 +88,7 @@ function BriefFieldRow({
             type="button"
             onClick={() => setShowEvidence((prev) => !prev)}
             aria-expanded={showEvidence}
-            className="inline-flex min-h-[2.75rem] items-center gap-1.5 text-[1rem] font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+            className="inline-flex min-h-[2.75rem] items-center gap-1.5 text-[1rem] font-semibold text-[var(--confirmed-pill-bg)] underline-offset-4 hover:underline"
           >
             <span>{showEvidence ? "Hide evidence" : "Show evidence"}</span>
             <ChevronDown
@@ -98,7 +98,7 @@ function BriefFieldRow({
           </button>
 
           {showEvidence ? (
-            <blockquote className="mt-2 rounded-[6px] border border-[var(--hairline)] bg-[var(--paper)] px-4 py-3 text-[var(--ink)]">
+            <blockquote className="mt-2 rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] px-4 py-3 text-[var(--ink)]">
               &ldquo;{row.quote}&rdquo;
             </blockquote>
           ) : null}
@@ -113,8 +113,8 @@ export function BriefTab({ items, onUpdateItem, onRequestCopy }: BriefTabProps) 
 
   return (
     <div className="space-y-12">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--hairline)] pb-6">
-        <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--page-line)] pb-6">
+        <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--page-muted)]">
           Edit any field below. Unresolved items stay marked To be confirmed.
         </p>
 
@@ -128,7 +128,7 @@ export function BriefTab({ items, onUpdateItem, onRequestCopy }: BriefTabProps) 
                 "Brief copied"
               )
             }
-            className="btn-inline"
+            className="btn-inline-on-page"
           >
             <Copy className="h-4 w-4" aria-hidden="true" />
             <span>Copy full brief</span>
@@ -143,7 +143,7 @@ export function BriefTab({ items, onUpdateItem, onRequestCopy }: BriefTabProps) 
                 "Brief copied"
               )
             }
-            className="btn-inline"
+            className="btn-inline-on-page"
           >
             <FileCode2 className="h-4 w-4" aria-hidden="true" />
             <span>Copy as Markdown</span>
@@ -155,14 +155,14 @@ export function BriefTab({ items, onUpdateItem, onRequestCopy }: BriefTabProps) 
         {sections.map((section) =>
           section.rows.length > 0 ? (
             <section key={section.id} aria-labelledby={`brief-sec-${section.id}`} className="space-y-4">
-              <h2 id={`brief-sec-${section.id}`} className="text-[var(--ink)]">
+              <h2 id={`brief-sec-${section.id}`} className="text-[var(--page-fg)]">
                 {section.title}
               </h2>
               <div className="space-y-4">
                 {section.rows.map((row, idx) => (
                   <Fragment key={row.itemId}>
                     {idx > 0 && idx % 5 === 0 ? (
-                      <hr className="border-[var(--hairline)]" />
+                      <hr className="border-[var(--page-line)]" />
                     ) : null}
                     <BriefFieldRow row={row} onUpdateItem={onUpdateItem} />
                   </Fragment>

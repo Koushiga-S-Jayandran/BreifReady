@@ -38,14 +38,14 @@ export function HowItWorksPage() {
   return (
     <article className="mx-auto max-w-[720px] space-y-12 px-4 py-12 sm:px-6 sm:py-16">
       <header className="space-y-3">
-        <h1 className="text-[var(--ink)]">How it works</h1>
-        <p className="max-w-[65ch] text-[1.125rem] leading-[1.7] text-[var(--muted)]">
+        <h1 className="text-[var(--page-fg)]">How it works</h1>
+        <p className="max-w-[65ch] text-[1.125rem] leading-[1.7] text-[var(--page-muted)]">
           BriefReady turns one messy client note into verified facts and calm follow-up questions.
         </p>
       </header>
 
       <section aria-labelledby="how-steps-heading" className="space-y-4">
-        <h2 id="how-steps-heading" className="text-[var(--ink)]">
+        <h2 id="how-steps-heading" className="text-[var(--page-fg)]">
           Four clear steps
         </h2>
         <div className="space-y-4">
@@ -54,7 +54,7 @@ export function HowItWorksPage() {
               <h3 className="text-[1.25rem] leading-[1.4] font-semibold text-[var(--ink)]">
                 {item.step}
               </h3>
-              <p className="mt-2 max-w-[65ch] text-[1.125rem] leading-[1.7] text-[var(--muted)]">
+              <p className="mt-2 max-w-[65ch] text-[1.125rem] leading-[1.7] text-[var(--ink-muted)]">
                 {item.text}
               </p>
             </div>
@@ -63,14 +63,14 @@ export function HowItWorksPage() {
       </section>
 
       <section aria-labelledby="how-decisions-heading" className="space-y-4">
-        <h2 id="how-decisions-heading" className="text-[var(--ink)]">
+        <h2 id="how-decisions-heading" className="text-[var(--page-fg)]">
           The 12 tracked decisions
         </h2>
         <div className="editorial-card p-6">
           <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {TRACKED_DECISIONS.map((decision, idx) => (
               <li key={decision} className="text-[1rem] leading-[1.6] text-[var(--ink)]">
-                <span className="evidence mr-2 text-[var(--muted)]">
+                <span className="evidence mr-2 text-[var(--ink-muted)]">
                   {String(idx + 1).padStart(2, "0")}.
                 </span>
                 <span>{decision}</span>

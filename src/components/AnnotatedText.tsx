@@ -140,7 +140,7 @@ export function AnnotatedText({
 
   return (
     <div
-      className="rounded-[8px] border border-[var(--hairline)] bg-[var(--paper)] p-5 text-[1.125rem] leading-[1.7] text-[var(--ink)] whitespace-pre-wrap break-words"
+      className="rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] p-5 text-[1.125rem] leading-[1.7] text-[var(--ink)] whitespace-pre-wrap break-words"
       onKeyDown={(e) => {
         if (e.key === "Escape") setOpenTooltipKey(null);
       }}
@@ -156,14 +156,21 @@ export function AnnotatedText({
         const hasVagueTooltip = Boolean(seg.vagueTerm);
         const isTooltipOpen = hasVagueTooltip && openTooltipKey === seg.key;
 
+        const primaryItem = seg.primaryItemId
+          ? items.find((item) => item.id === seg.primaryItemId)
+          : undefined;
+        const isConfirmed =
+          seg.kind === "confirmed" || (seg.kind === "active" && primaryItem?.status === "confirmed");
+
         let highlightClass = "";
         if (seg.kind === "active") {
-          highlightClass =
-            "rounded-[4px] bg-[var(--unclear-bg)] px-1 text-[var(--ink)] ring-2 ring-[var(--accent)] animate-quote-pulse";
-        } else if (seg.kind === "confirmed") {
-          highlightClass = "underline-solid-confirmed text-[var(--ink)]";
+          highlightClass = `${
+            isConfirmed ? "marker-highlight marker-confirmed" : "marker-highlight marker-unclear"
+          } ring-2 ring-[var(--emerald)] animate-quote-pulse`;
+        } else if (isConfirmed) {
+          highlightClass = "marker-highlight marker-confirmed";
         } else {
-          highlightClass = "underline-wavy-unclear text-[var(--ink)]";
+          highlightClass = "marker-highlight marker-unclear";
         }
 
         return (
@@ -180,6 +187,7 @@ export function AnnotatedText({
             <button
               ref={isFirstActive ? activeAnchorRef : undefined}
               type="button"
+              data-item-id={seg.primaryItemId ?? undefined}
               onClick={() => {
                 if (seg.primaryItemId) {
                   onSelectItemInReview(seg.primaryItemId);
@@ -205,12 +213,12 @@ export function AnnotatedText({
               <span
                 id={`vague-tip-${seg.key}`}
                 role="tooltip"
-                className="absolute left-0 top-full z-30 mt-2 block w-80 max-w-[calc(100vw-3rem)] rounded-[8px] border border-[var(--hairline)] bg-[var(--surface)] p-4 text-left text-[1rem] leading-[1.6]"
+                className="editorial-card absolute left-0 top-full z-30 mt-2 block w-80 max-w-[calc(100vw-3rem)] p-4 text-left text-[1rem] leading-[1.6]"
               >
                 <span className="evidence block font-medium text-[var(--ink)]">
                   &ldquo;{seg.vagueTerm.term}&rdquo;
                 </span>
-                <span className="mt-1 block text-[var(--muted)]">
+                <span className="mt-1 block text-[var(--ink-muted)]">
                   {seg.vagueTerm.why}
                 </span>
                 <button
@@ -220,7 +228,7 @@ export function AnnotatedText({
                     onAskAboutVagueTerm(seg.vagueTerm!.term, seg.vagueTerm!.why);
                     setOpenTooltipKey(null);
                   }}
-                  className="mt-2 inline-flex font-semibold text-[var(--accent)] underline underline-offset-4"
+                  className="mt-2 inline-flex font-semibold text-[var(--confirmed-pill-bg)] underline underline-offset-4"
                 >
                   Ask the client
                 </button>

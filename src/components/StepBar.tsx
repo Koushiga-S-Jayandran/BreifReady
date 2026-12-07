@@ -29,12 +29,12 @@ export function StepBar({ currentPath, hasAnalysis }: StepBarProps) {
   return (
     <nav
       aria-label="Brief creation steps"
-      className="border-b border-[var(--hairline)] bg-[var(--paper)]"
+      className="border-b border-[var(--bg-line)] bg-[var(--bg-deep)] text-[var(--on-dark)]"
     >
-      <div className="mx-auto max-w-[1100px] px-4 py-3 sm:px-6">
+      <div className="mx-auto max-w-[1200px] px-4 py-3 sm:px-6">
         {/* Mobile compact indicator */}
         <div className="flex items-center justify-between md:hidden">
-          <span className="text-[1rem] font-semibold text-[var(--ink)]">
+          <span className="text-[1rem] font-semibold text-[var(--on-dark)]">
             {currentPath
               ? `Step ${currentStep.number} of 4: ${currentStep.label}`
               : "Evidence Ledger"}
@@ -58,25 +58,26 @@ export function StepBar({ currentPath, hasAnalysis }: StepBarProps) {
                   onClick={() => {
                     if (!isLocked) navigate(step.path);
                   }}
-                  className={`inline-flex min-h-[2.75rem] items-center gap-2 px-1 py-1.5 text-[1rem] whitespace-nowrap transition-colors ${
+                  className={`inline-flex min-h-[2.75rem] items-center gap-2.5 px-1 py-1.5 text-[1rem] whitespace-nowrap transition-colors ${
                     isCurrent
-                      ? "border-b-2 border-[var(--accent)] font-semibold text-[var(--ink)]"
+                      ? "border-b-2 border-[var(--emerald)] font-semibold text-[var(--on-dark)]"
                       : isLocked
-                        ? "cursor-not-allowed text-[var(--muted)] opacity-55"
-                        : "text-[var(--muted)] hover:text-[var(--ink)]"
+                        ? "cursor-not-allowed text-[var(--on-dark-muted)] opacity-60"
+                        : isCompleted
+                          ? "font-medium text-[var(--on-dark)] hover:text-[var(--emerald)]"
+                          : "text-[var(--on-dark-muted)] hover:text-[var(--on-dark)]"
                   }`}
                 >
                   {isCompleted ? (
-                    <Check
-                      className="h-4 w-4 shrink-0 text-[var(--confirmed-fg)]"
-                      aria-hidden="true"
-                    />
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--confirmed-pill-bg)] text-[var(--confirmed-pill-fg)]">
+                      <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    </span>
                   ) : (
                     <span
                       className={`inline-flex h-6 w-6 items-center justify-center rounded-full border text-[0.875rem] font-semibold tabular-nums ${
                         isCurrent
-                          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--paper)]"
-                          : "border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)]"
+                          ? "border-[var(--emerald)] bg-[var(--emerald)] text-[var(--bg-deep)]"
+                          : "border-[var(--on-dark-muted)] bg-transparent text-[var(--on-dark-muted)]"
                       }`}
                     >
                       {step.number}

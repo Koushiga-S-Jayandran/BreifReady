@@ -13,24 +13,24 @@ const BAND_META: Record<
   ReadinessBand,
   {
     Icon: typeof CheckCircle2;
-    textClass: string;
-    segmentFilledClass: string;
+    iconClass: string;
+    labelClass: string;
   }
 > = {
   not_ready: {
     Icon: OctagonAlert,
-    textClass: "text-[var(--missing-fg)]",
-    segmentFilledClass: "bg-[var(--missing-fg)]",
+    iconClass: "text-[var(--missing-tint-fg)]",
+    labelClass: "text-[var(--missing-tint-fg)]",
   },
   almost_ready: {
     Icon: AlertCircle,
-    textClass: "text-[var(--unclear-fg)]",
-    segmentFilledClass: "bg-[var(--unclear-fg)]",
+    iconClass: "text-[var(--unclear-pill-fg)]",
+    labelClass: "text-[var(--ink-muted)]",
   },
   ready: {
     Icon: CheckCircle2,
-    textClass: "text-[var(--confirmed-fg)]",
-    segmentFilledClass: "bg-[var(--confirmed-fg)]",
+    iconClass: "text-[var(--confirmed-pill-bg)]",
+    labelClass: "text-[var(--confirmed-pill-bg)]",
   },
 };
 
@@ -38,7 +38,7 @@ export function ReadinessMeter({ items, onResolveItem }: ReadinessMeterProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const readiness = computeReadiness(items);
-  const { Icon, textClass, segmentFilledClass } = BAND_META[readiness.band];
+  const { Icon, iconClass, labelClass } = BAND_META[readiness.band];
 
   useEffect(() => {
     if (!open) return;
@@ -67,15 +67,15 @@ export function ReadinessMeter({ items, onResolveItem }: ReadinessMeterProps) {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="flex min-h-[3rem] w-full items-center justify-between gap-3 rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] px-4 py-2.5 text-left transition-colors hover:bg-[var(--paper)]"
+        className="editorial-card flex min-h-[3rem] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:border-[var(--emerald)]"
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Icon className={`h-5 w-5 shrink-0 ${textClass}`} aria-hidden="true" />
+            <Icon className={`h-5 w-5 shrink-0 ${iconClass}`} aria-hidden="true" />
             <span className="text-[1rem] font-semibold tabular-nums text-[var(--ink)]">
               {readiness.settledCount} of {readiness.total} settled
             </span>
-            <span className={`text-[1rem] font-medium ${textClass}`}>
+            <span className={`text-[1rem] font-medium ${labelClass}`}>
               — {readiness.bandLabel}
             </span>
           </div>
@@ -85,7 +85,7 @@ export function ReadinessMeter({ items, onResolveItem }: ReadinessMeterProps) {
               <span
                 key={decision.id}
                 className={`h-2 flex-1 rounded-[2px] ${
-                  decision.settled ? segmentFilledClass : "bg-[var(--hairline)]"
+                  decision.settled ? "bg-[var(--emerald)]" : "bg-[var(--bg-line)]"
                 }`}
               />
             ))}
@@ -93,7 +93,7 @@ export function ReadinessMeter({ items, onResolveItem }: ReadinessMeterProps) {
         </div>
 
         <ChevronDown
-          className={`h-5 w-5 shrink-0 text-[var(--muted)] transition-transform ${
+          className={`h-5 w-5 shrink-0 text-[var(--ink-muted)] transition-transform ${
             open ? "rotate-180" : ""
           }`}
           aria-hidden="true"
@@ -104,16 +104,16 @@ export function ReadinessMeter({ items, onResolveItem }: ReadinessMeterProps) {
         <div
           role="dialog"
           aria-label="12 tracked project decisions"
-          className="absolute left-0 right-0 z-40 mt-2 rounded-[8px] border border-[var(--hairline)] bg-[var(--surface)] p-5 sm:left-auto sm:w-[26rem]"
+          className="editorial-card absolute left-0 right-0 z-40 mt-2 p-5 sm:left-auto sm:w-[26rem]"
         >
-          <div className="flex items-start justify-between gap-3 border-b border-[var(--hairline)] pb-3">
+          <div className="flex items-start justify-between gap-3 border-b border-[var(--paper-line)] pb-3">
             <div>
-              <p className="text-[1rem] font-semibold text-[var(--muted)]">
+              <p className="card-kicker">
                 Readiness score
               </p>
               <div className="mt-1 flex items-center gap-1.5">
-                <Icon className={`h-4 w-4 shrink-0 ${textClass}`} aria-hidden="true" />
-                <span className={`text-[1rem] font-semibold ${textClass}`}>
+                <Icon className={`h-4 w-4 shrink-0 ${iconClass}`} aria-hidden="true" />
+                <span className={`text-[1rem] font-semibold ${labelClass}`}>
                   {readiness.bandLabel}
                 </span>
               </div>
@@ -127,14 +127,14 @@ export function ReadinessMeter({ items, onResolveItem }: ReadinessMeterProps) {
             {readiness.decisions.map((decision) => (
               <li
                 key={decision.id}
-                className="flex items-center justify-between gap-2 rounded-[6px] px-2 py-2 text-[1rem] hover:bg-[var(--paper)]"
+                className="flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-[1rem] hover:bg-[var(--paper-2)]"
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-[var(--ink)]">
                     {decision.label}
                   </p>
                   {decision.source === "user_edit" ? (
-                    <p className="text-[0.875rem] text-[var(--clay)]">
+                    <p className="text-[0.875rem] font-medium text-[var(--confirmed-pill-bg)]">
                       Edited by you
                     </p>
                   ) : null}
@@ -147,7 +147,7 @@ export function ReadinessMeter({ items, onResolveItem }: ReadinessMeterProps) {
                       onResolveItem(decision.id);
                       setOpen(false);
                     }}
-                    className="rounded-[6px] px-2.5 py-1.5 text-[1rem] font-semibold text-[var(--accent)] hover:bg-[var(--paper)]"
+                    className="rounded-[8px] px-2.5 py-1.5 text-[1rem] font-semibold text-[var(--confirmed-pill-bg)] hover:bg-[var(--paper-2)]"
                   >
                     View
                   </button>

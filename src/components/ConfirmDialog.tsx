@@ -49,7 +49,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/45 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-deep)]/75 p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onCancel();
       }}
@@ -59,12 +59,12 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="w-full max-w-md rounded-[8px] border border-[var(--hairline)] bg-[var(--surface)] p-6"
+        className="editorial-card w-full max-w-md p-6"
       >
         <h2 id={titleId} className="text-[1.75rem] leading-[1.25] text-[var(--ink)]">
           {title}
         </h2>
-        <p id={descId} className="mt-3 text-[1rem] leading-[1.6] text-[var(--muted)]">
+        <p id={descId} className="mt-3 text-[1rem] leading-[1.6] text-[var(--ink-muted)]">
           {description}
         </p>
 
@@ -82,7 +82,7 @@ export function ConfirmDialog({
             onClick={onConfirm}
             className={
               destructive
-                ? "inline-flex min-h-[3rem] items-center justify-center rounded-[6px] border border-[var(--missing-fg)] bg-[var(--missing-fg)] px-6 text-[1.0625rem] font-semibold text-[var(--paper)] transition-opacity hover:opacity-90"
+                ? "inline-flex min-h-[3rem] items-center justify-center rounded-[8px] border border-[var(--missing-pill-bg)] bg-[var(--missing-tint-fg)] px-6 text-[1.0625rem] font-semibold text-[var(--paper)] transition-opacity hover:opacity-90"
                 : "btn-primary"
             }
           >

@@ -66,8 +66,8 @@ export function ForJudgesPage() {
     <div className="mx-auto max-w-[1100px] space-y-10 px-4 py-12 sm:px-6 sm:py-16">
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div className="space-y-3">
-          <h1 className="text-[var(--ink)]">For judges</h1>
-          <p className="max-w-[65ch] text-[1.125rem] leading-[1.7] text-[var(--muted)]">
+          <h1 className="text-[var(--page-fg)]">For judges</h1>
+          <p className="max-w-[65ch] text-[1.125rem] leading-[1.7] text-[var(--page-muted)]">
             Every core BriefReady feature mapped directly to the page where you can test it.
           </p>
         </div>
@@ -89,7 +89,7 @@ export function ForJudgesPage() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-[var(--hairline)] bg-[var(--paper)] text-[1rem] font-semibold text-[var(--ink)]">
+              <tr className="border-b border-[var(--paper-line)] bg-[var(--paper-2)] text-[1rem] font-semibold text-[var(--ink)]">
                 <th scope="col" className="px-6 py-4">
                   Required feature
                 </th>
@@ -98,14 +98,14 @@ export function ForJudgesPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--hairline)] text-[1.125rem] leading-[1.6]">
+            <tbody className="divide-y divide-[var(--paper-line)] text-[1.125rem] leading-[1.6]">
               {FEATURE_MAP.map((row) => (
                 <tr key={row.feature}>
                   <td className="px-6 py-4 text-[var(--ink)]">{row.feature}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <Link
                       to={row.to}
-                      className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent)] underline underline-offset-4"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[var(--confirmed-pill-bg)] underline underline-offset-4 hover:text-[var(--ink)]"
                     >
                       <span>{row.where}</span>
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

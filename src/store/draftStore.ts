@@ -484,10 +484,15 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(draftReducer, undefined, createInitialState);
   const analyzeCounterRef = useRef(0);
 
-  // Ensure light editorial palette (#F6F3EC / #14120F / #0F3D2E)
+  // Sync Dark Bronze & Cream shell vs lighter --cream-2 variant on <html>
   useEffect(() => {
-    document.documentElement.classList.remove("dark");
-  }, []);
+    const root = document.documentElement;
+    if (state.theme === "light") {
+      root.classList.add("light-theme");
+    } else {
+      root.classList.remove("light-theme");
+    }
+  }, [state.theme]);
 
   // Persist draft to localStorage under briefready.draft.v1
   useEffect(() => {

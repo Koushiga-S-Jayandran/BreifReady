@@ -88,7 +88,7 @@ export function ToolQuestionsPage() {
             checked={question.included}
             onChange={() => toggleQuestionIncluded(question.id)}
             aria-label={`Include question: ${question.text}`}
-            className="mt-2 h-5 w-5 shrink-0 rounded-[4px] border-[var(--hairline)] accent-[var(--accent)]"
+            className="mt-2 h-5 w-5 shrink-0 rounded-[4px] border-[var(--paper-line)] accent-[var(--confirmed-pill-bg)]"
           />
 
           <div className="min-w-0 flex-1 space-y-3">
@@ -100,7 +100,7 @@ export function ToolQuestionsPage() {
               value={question.text}
               onChange={(e) => updateQuestionText(question.id, e.target.value)}
               rows={2}
-              className="w-full resize-y rounded-[6px] border border-[var(--hairline)] bg-[var(--paper)] px-4 py-2.5 text-[1.125rem] leading-[1.7] text-[var(--ink)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none"
+              className="w-full resize-y rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] px-4 py-2.5 text-[1.125rem] leading-[1.7] text-[var(--ink)] focus:border-[var(--emerald)] focus:bg-[var(--paper)] focus:outline-none"
             />
 
             <div>
@@ -110,7 +110,7 @@ export function ToolQuestionsPage() {
                 onClick={() =>
                   setExpandedQuestionId((prev) => (prev === question.id ? null : question.id))
                 }
-                className="inline-flex min-h-[2.75rem] items-center gap-1.5 text-[1rem] font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+                className="inline-flex min-h-[2.75rem] items-center gap-1.5 text-[1rem] font-semibold text-[var(--ink)] underline-offset-4 hover:text-[var(--confirmed-pill-bg)] hover:underline"
               >
                 <span>{isExpanded ? "Hide details" : "Details"}</span>
                 <ChevronDown
@@ -121,8 +121,8 @@ export function ToolQuestionsPage() {
             </div>
 
             {isExpanded ? (
-              <div className="space-y-3 border-t border-[var(--hairline)] pt-4 text-[1rem] leading-[1.6]">
-                <p className="max-w-[65ch] text-[var(--muted)]">
+              <div className="space-y-3 border-t border-[var(--paper-line)] pt-4 text-[1rem] leading-[1.6]">
+                <p className="max-w-[65ch] text-[var(--ink-muted)]">
                   <strong className="font-semibold text-[var(--ink)]">Why we ask:</strong>{" "}
                   {whyReason}
                 </p>
@@ -134,7 +134,7 @@ export function ToolQuestionsPage() {
                       selectItemInReview(question.resolvesItemId);
                       navigate("/tool/review");
                     }}
-                    className="font-semibold text-[var(--accent)] underline underline-offset-4"
+                    className="font-semibold text-[var(--ink)] underline decoration-[var(--emerald)] decoration-2 underline-offset-4 hover:text-[var(--confirmed-pill-bg)]"
                   >
                     Fixes: {fixesLabel}
                   </button>
@@ -174,7 +174,7 @@ export function ToolQuestionsPage() {
     <div className="space-y-12">
       {questions.length === 0 ? (
         <div className="editorial-card p-6">
-          <p className="text-[1.125rem] text-[var(--muted)]">
+          <p className="text-[1.125rem] text-[var(--ink-muted)]">
             No open questions right now.
           </p>
         </div>
@@ -185,11 +185,11 @@ export function ToolQuestionsPage() {
 
           return (
             <section key={group.priority} aria-labelledby={`q-group-${group.priority}`} className="space-y-4">
-              <div className="flex items-baseline justify-between gap-2 border-b border-[var(--hairline)] pb-2">
-                <h2 id={`q-group-${group.priority}`} className="text-[var(--ink)]">
+              <div className="flex items-baseline justify-between gap-2 border-b border-[var(--page-line)] pb-2">
+                <h2 id={`q-group-${group.priority}`} className="text-[var(--page-fg)]">
                   {group.title}
                 </h2>
-                <span className="text-[1rem] font-semibold tabular-nums text-[var(--muted)]">
+                <span className="text-[1rem] font-semibold tabular-nums text-[var(--page-muted)]">
                   {groupRows.length}
                 </span>
               </div>
@@ -198,7 +198,7 @@ export function ToolQuestionsPage() {
                 {groupRows.map((q, idx) => (
                   <Fragment key={q.id}>
                     {idx > 0 && idx % 5 === 0 ? (
-                      <hr className="border-[var(--hairline)]" />
+                      <hr className="border-[var(--page-line)]" />
                     ) : null}
                     {renderQuestionRow(
                       q,
@@ -220,18 +220,18 @@ export function ToolQuestionsPage() {
         <h2 id="message-preview-heading" className="text-[var(--ink)]">
           Message preview
         </h2>
-        <span className="text-[1rem] font-medium tabular-nums text-[var(--muted)]">
+        <span className="text-[1rem] font-medium tabular-nums text-[var(--ink-muted)]">
           {includedCount} selected
         </span>
       </div>
 
-      <div className="rounded-[8px] border border-[var(--hairline)] bg-[var(--paper)] p-5">
+      <div className="rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] p-5">
         {whatsappPreview ? (
-          <div className="rounded-[8px] border border-[var(--hairline)] bg-[var(--confirmed-bg)] p-4 text-[1.125rem] leading-[1.7] text-[var(--ink)] whitespace-pre-wrap break-words">
+          <div className="rounded-[8px] border border-[var(--paper-line)] bg-[var(--confirmed-hl)] p-4 text-[1.125rem] leading-[1.7] text-[var(--ink)] whitespace-pre-wrap break-words">
             {whatsappPreview}
           </div>
         ) : (
-          <p className="text-[1rem] text-[var(--muted)]">
+          <p className="text-[1rem] text-[var(--ink-muted)]">
             Select at least one question to preview the message.
           </p>
         )}
@@ -262,8 +262,8 @@ export function ToolQuestionsPage() {
     <div className="flex flex-1 flex-col">
       <div className="mx-auto w-full max-w-[1100px] flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="space-y-2">
-          <h1 className="text-[var(--ink)]">Questions for the client</h1>
-          <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--muted)]">
+          <h1 className="text-[var(--page-fg)]">Questions for the client</h1>
+          <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--page-muted)]">
             Pick the questions you want to ask before sending a quote.
           </p>
         </header>
@@ -271,7 +271,7 @@ export function ToolQuestionsPage() {
         <div
           role="tablist"
           aria-label="Questions view"
-          className="inline-flex rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-1 lg:hidden"
+          className="inline-flex rounded-[8px] border border-[var(--page-line)] bg-[var(--page-panel)] p-1 lg:hidden"
         >
           <button
             ref={qTabRef}
@@ -283,10 +283,10 @@ export function ToolQuestionsPage() {
             tabIndex={mobileTab === "questions" ? 0 : -1}
             onClick={() => setMobileTab("questions")}
             onKeyDown={(e) => handleMobileTabKey(e, "questions")}
-            className={`min-h-[3rem] rounded-[5px] px-5 text-[1rem] font-semibold ${
+            className={`min-h-[3rem] rounded-[6px] px-5 text-[1rem] font-semibold transition-colors ${
               mobileTab === "questions"
-                ? "bg-[var(--accent)] text-[var(--paper)]"
-                : "text-[var(--muted)]"
+                ? "bg-[var(--paper)] text-[var(--ink)] underline decoration-[var(--emerald)] decoration-2 underline-offset-4"
+                : "text-[var(--page-muted)] hover:text-[var(--page-fg)]"
             }`}
           >
             Questions
@@ -301,10 +301,10 @@ export function ToolQuestionsPage() {
             tabIndex={mobileTab === "preview" ? 0 : -1}
             onClick={() => setMobileTab("preview")}
             onKeyDown={(e) => handleMobileTabKey(e, "preview")}
-            className={`min-h-[3rem] rounded-[5px] px-5 text-[1rem] font-semibold ${
+            className={`min-h-[3rem] rounded-[6px] px-5 text-[1rem] font-semibold transition-colors ${
               mobileTab === "preview"
-                ? "bg-[var(--accent)] text-[var(--paper)]"
-                : "text-[var(--muted)]"
+                ? "bg-[var(--paper)] text-[var(--ink)] underline decoration-[var(--emerald)] decoration-2 underline-offset-4"
+                : "text-[var(--page-muted)] hover:text-[var(--page-fg)]"
             }`}
           >
             Message preview

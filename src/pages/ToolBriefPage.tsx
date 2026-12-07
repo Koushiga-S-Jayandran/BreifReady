@@ -58,8 +58,8 @@ export function ToolBriefPage() {
     <div className="flex flex-1 flex-col">
       <div className="mx-auto w-full max-w-[1100px] flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="space-y-2">
-          <h1 className="text-[var(--ink)]">Build the draft brief</h1>
-          <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--muted)]">
+          <h1 className="text-[var(--page-fg)]">Build the draft brief</h1>
+          <p className="max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--page-muted)]">
             Review every confirmed detail and deliverables checklist before sending.
           </p>
         </header>
@@ -67,7 +67,7 @@ export function ToolBriefPage() {
         <div
           role="tablist"
           aria-label="Brief sections"
-          className="inline-flex rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-1"
+          className="inline-flex rounded-[8px] border border-[var(--page-line)] bg-[var(--page-panel)] p-1"
         >
           <button
             ref={briefTabRef}
@@ -79,10 +79,10 @@ export function ToolBriefPage() {
             tabIndex={activeStepTab === "brief" ? 0 : -1}
             onClick={() => setActiveTab("brief")}
             onKeyDown={(e) => handleTabKeyDown(e, "brief")}
-            className={`min-h-[3rem] rounded-[5px] px-6 text-[1.0625rem] font-semibold transition-colors ${
+            className={`min-h-[3rem] rounded-[6px] px-6 text-[1.0625rem] font-semibold transition-colors ${
               activeStepTab === "brief"
-                ? "bg-[var(--accent)] text-[var(--paper)]"
-                : "text-[var(--muted)] hover:text-[var(--ink)]"
+                ? "bg-[var(--paper)] text-[var(--ink)] underline decoration-[var(--emerald)] decoration-2 underline-offset-4"
+                : "text-[var(--page-muted)] hover:text-[var(--page-fg)]"
             }`}
           >
             Brief
@@ -98,10 +98,10 @@ export function ToolBriefPage() {
             tabIndex={activeStepTab === "checklist" ? 0 : -1}
             onClick={() => setActiveTab("checklist")}
             onKeyDown={(e) => handleTabKeyDown(e, "checklist")}
-            className={`min-h-[3rem] rounded-[5px] px-6 text-[1.0625rem] font-semibold transition-colors ${
+            className={`min-h-[3rem] rounded-[6px] px-6 text-[1.0625rem] font-semibold transition-colors ${
               activeStepTab === "checklist"
-                ? "bg-[var(--accent)] text-[var(--paper)]"
-                : "text-[var(--muted)] hover:text-[var(--ink)]"
+                ? "bg-[var(--paper)] text-[var(--ink)] underline decoration-[var(--emerald)] decoration-2 underline-offset-4"
+                : "text-[var(--page-muted)] hover:text-[var(--page-fg)]"
             }`}
           >
             Checklist

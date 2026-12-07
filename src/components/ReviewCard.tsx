@@ -63,8 +63,8 @@ export function ReviewCard({
 
   const quoteStyleClass =
     item.status === "confirmed"
-      ? "border-l-[3px] border-l-[var(--confirmed-fg)] bg-[var(--confirmed-bg)]"
-      : "border-l-[3px] border-l-[var(--unclear-fg)] bg-[var(--unclear-bg)]";
+      ? "border border-[var(--paper-line)] border-l-[3px] border-l-[var(--confirmed-pill-bg)] bg-[var(--paper-2)]"
+      : "border border-[var(--paper-line)] border-l-[3px] border-l-[var(--unclear-pill-bg)] bg-[var(--paper-2)]";
 
   const handleSaveEdit = () => {
     const cleanLabel = draftLabel.trim() || item.label;
@@ -79,6 +79,7 @@ export function ReviewCard({
   return (
     <article
       ref={cardRef}
+      data-card-id={item.id}
       tabIndex={0}
       aria-expanded={isExpanded}
       aria-label={`${item.label}, status ${item.status}`}
@@ -94,14 +95,14 @@ export function ReviewCard({
         }
       }}
       className={`editorial-card cursor-pointer p-6 transition-colors duration-150 ${
-        isSelected ? "outline-2 outline-[var(--accent)] -outline-offset-1" : ""
+        isSelected ? "outline-2 outline-[var(--emerald)] -outline-offset-1" : ""
       }`}
     >
       {/* Compact view: icon, 20px label, status badge (icon + word), chevron, and ONE reason line */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <CategoryIcon
-            className="h-5 w-5 shrink-0 text-[var(--muted)]"
+            className="h-5 w-5 shrink-0 text-[var(--ink-muted)]"
             aria-hidden="true"
           />
           <h3 className="text-[1.25rem] leading-[1.4] font-semibold text-[var(--ink)]">
@@ -112,7 +113,7 @@ export function ReviewCard({
         <div className="flex items-center gap-2 shrink-0">
           <StatusBadge status={item.status} />
           <ChevronDown
-            className={`h-5 w-5 text-[var(--muted)] transition-transform ${
+            className={`h-5 w-5 text-[var(--ink-muted)] transition-transform ${
               isExpanded ? "rotate-180" : ""
             }`}
             aria-hidden="true"
@@ -120,7 +121,7 @@ export function ReviewCard({
         </div>
       </div>
 
-      <p className="mt-2 max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--muted)]">
+      <p className="mt-2 max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--ink-muted)]">
         {item.reason}
       </p>
 
@@ -128,38 +129,49 @@ export function ReviewCard({
       {isExpanded ? (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="mt-5 space-y-4 border-t border-[var(--hairline)] pt-4"
+          className="mt-5 space-y-4 border-t border-[var(--paper-line)] pt-4"
         >
           {item.source === "user_edit" ? (
             <div>
-              <span className="inline-flex items-center rounded-[6px] border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 text-[0.875rem] font-medium text-[var(--clay)]">
+              <span className="inline-flex items-center rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] px-3 py-1 text-[0.875rem] font-medium text-[var(--confirmed-pill-bg)]">
                 Edited by you
               </span>
             </div>
           ) : null}
 
           {item.status === "missing" ? (
-            <div className="rounded-[6px] border border-dashed border-[var(--hairline)] bg-[var(--paper)] px-4 py-3 text-[1rem] text-[var(--muted)]">
-              Not mentioned in the request.
+            <div className="missing-box flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[1rem]">
+              <div className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-4 w-4 shrink-0 rounded-[3px] border border-[var(--missing-pill-bg)] bg-[var(--paper)]"
+                />
+                <span className="font-medium text-[var(--missing-tint-fg)]">
+                  To be confirmed
+                </span>
+              </div>
+              <span className="text-[0.875rem] text-[var(--missing-tint-fg)]">
+                Not mentioned in the request.
+              </span>
             </div>
           ) : hasVerifiedQuote ? (
-            <div className={`rounded-r-[6px] px-4 py-3 ${quoteStyleClass}`}>
+            <div className={`rounded-r-[8px] px-4 py-3 ${quoteStyleClass}`}>
               <blockquote className="text-[var(--ink)]">
                 &ldquo;{item.quote}&rdquo;
               </blockquote>
-              <div className="mt-2 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--confirmed-fg)]">
+              <div className="mt-2 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--confirmed-pill-bg)]">
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Quote verified</span>
               </div>
             </div>
           ) : (
-            <div className="rounded-[6px] border border-dashed border-[var(--unclear-fg)]/40 bg-[var(--unclear-bg)] px-4 py-3 text-[1rem] text-[var(--unclear-fg)]">
+            <div className="rounded-[8px] border border-dashed border-[var(--unclear-pill-bg)] bg-[var(--unclear-hl)] px-4 py-3 text-[1rem] text-[var(--ink)]">
               No verified quote in original text.
             </div>
           )}
 
           {editing ? (
-            <div className="space-y-4 rounded-[8px] border border-[var(--hairline)] bg-[var(--paper)] p-4">
+            <div className="space-y-4 rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper-2)] p-4">
               <div>
                 <label
                   htmlFor={`edit-label-${item.id}`}
@@ -172,7 +184,7 @@ export function ReviewCard({
                   type="text"
                   value={draftLabel}
                   onChange={(e) => setDraftLabel(e.target.value)}
-                  className="mt-1.5 w-full rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] px-3 py-2.5 text-[1.125rem] text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                  className="mt-1.5 w-full rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper)] px-3 py-2.5 text-[1.125rem] text-[var(--ink)] focus:border-[var(--emerald)] focus:outline-none"
                 />
               </div>
               <div>
@@ -188,7 +200,7 @@ export function ReviewCard({
                   value={draftValue}
                   placeholder="To be confirmed"
                   onChange={(e) => setDraftValue(e.target.value)}
-                  className="mt-1.5 w-full rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] px-3 py-2.5 text-[1.125rem] text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                  className="mt-1.5 w-full rounded-[8px] border border-[var(--paper-line)] bg-[var(--paper)] px-3 py-2.5 text-[1.125rem] text-[var(--ink)] focus:border-[var(--emerald)] focus:outline-none"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-end gap-3">
@@ -221,7 +233,7 @@ export function ReviewCard({
               <button
                 type="button"
                 onClick={() => onShowInRequest(item.id)}
-                className="btn-inline text-[var(--accent)]"
+                className="btn-inline text-[var(--confirmed-pill-bg)]"
               >
                 <Crosshair className="h-4 w-4" aria-hidden="true" />
                 <span>Show in request</span>
